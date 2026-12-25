@@ -1,4 +1,6 @@
-"""크리스마스 트리 — 눈 내린 밤, 불 켜진 트리와 달 앞을 나는 산타 썰매
+"""Modified rotating edition — ascii-art-studio by applelog (https://github.com/applelog/ascii-art-studio)
+
+크리스마스 트리 — 눈 내린 밤, 불 켜진 트리와 달 앞을 나는 산타 썰매
 
 요청: "이제 크리스마스니까 크리스마스 트리 만드는걸로 하자"
 설명: brief.md   용어: GLOSSARY.md
@@ -13,13 +15,13 @@
 """
 # ===== ① 장면 설정: 여기 값만 바꾸면 아래 코드 전체가 따라 바뀝니다 =====
 # --- 화면 ---
-COLS           = 180                    # 가로 글자 칸 수 (16~400)
-ROWS           = 192                    # 세로 글자 칸 수 (8~240) — 180×192 칸 × 6×10 px = 1080×1920 (9:16)
-FONT           = "Menlo"                # 글꼴 이름 또는 .ttf/.ttc 경로 — Menlo 에는 한글이 없음
+COLS           = 144                    # 가로 글자 칸 수 (16~400)
+ROWS           = 154                    # 세로 글자 칸 수 (8~240) — 180×192 칸 × 6×10 px = 1080×1920 (9:16)
+FONT           = "C:/Windows/Fonts/consola.ttf"                # 글꼴 이름 또는 .ttf/.ttc 경로 — Menlo 에는 한글이 없음
 FONT_PX        = 9                      # 글자 크기 px (6~48) — 9 이면 칸 6×10 px
 CELL_ASPECT    = 0.6                    # 칸 너비/높이 (0.35~1.2)
 BACKGROUND     = (3, 5, 16)             # 바탕색 (RGB 0~255)
-SUPERSAMPLE    = 2                      # 칸 하나를 몇×몇 점으로 계산 (1~3)
+SUPERSAMPLE    = 1                      # 칸 하나를 몇×몇 점으로 계산 (1~3)
 RAMP           = " .:-=+*#%@"           # 밝기 순 글자 (첫 글자는 빈칸)
 GAMMA          = 0.85                   # 밝기 감마 — 1 보다 작으면 어두운 글자가 늘어남 (0.3~2)
 CUT            = 0.05                   # 이보다 어두우면 빈칸 (0~1)
@@ -84,7 +86,7 @@ TIER_TOP       = 0.3                    # 층 위쪽 반지름 / 아래쪽 반�
 TIER_TWIST     = 1.3                    # 층마다 가지 끝을 엇갈리게 돌리는 각도 (라디안)
 BRANCHES       = 12                     # 층마다 가지 끝 개수 (3~30)
 SCALLOP        = 0.1                    # 가지 끝이 튀어나온 정도 (0~0.3)
-NEEDLE_RGB     = (56, 168, 82)          # 밝은 잎 색 (RGB)
+NEEDLE_RGB     = (66, 208, 99)          # 밝은 잎 색 (RGB)
 NEEDLE_DARK_RGB = (14, 64, 36)          # 안쪽 어두운 잎 색 (RGB)
 NEEDLE_GRAIN   = 6.0                    # 잎 결 촘촘함 (1/거리)
 NEEDLE_GRAIN_MIX = 0.45                 # 잎 결이 색에 섞이는 비율 (0~1)
@@ -97,11 +99,11 @@ ORNAMENT_R     = 0.11                   # 장식 공 반지름
 ORNAMENT_COLORS = [(215, 28, 40), (242, 184, 58)]   # 장식 공 색 (클래식: 빨강, 금색)
 ORNAMENT_SHINE = 0.9                    # 장식 공 하이라이트 세기 (0~2)
 ORNAMENT_SHININESS = 24                 # 장식 공 하이라이트 날카로움 (2~200)
-ORNAMENT_FRONT = 1.9                    # 장식 공을 앞쪽에 모으는 각도 범위 (라디안, ±)
+ORNAMENT_FRONT = 3.141592653589793                    # 장식 공을 앞쪽에 모으는 각도 범위 (라디안, ±)
 ORNAMENT_LOW   = 0.2                    # 층 안에서 장식 공 높이 아래 끝 (0~1, 0 = 층 아래)
 ORNAMENT_HIGH  = 0.7                    # 층 안에서 장식 공 높이 위 끝 (0~1)
 # --- 전구 줄 ---
-BULBS          = 150                    # 전구 개수 (0~600)
+BULBS          = 280                    # 전구 개수 (0~600)
 LIGHT_TURNS    = 5.5                    # 전구 줄이 트리를 감는 바퀴 수
 BULB_TOP       = 0.93                   # 전구 줄이 올라가는 높이 (잎 높이 비율, 0~1)
 BULB_LIFT      = 0.1                    # 잎 표면에서 전구를 띄운 거리
@@ -236,6 +238,7 @@ FLY_STRIDES    = 3                      # 날아오는 동안 다리를 휘젓�
 INPAINT_REACH  = 12                     # 장식 공·전구·선물이 나오기 전 그 자리를 메울 옆 칸을 찾는 거리 (칸, 0~40)
 LAYER_REACH    = 3                      # 달무리·별 둘레 빛을 그 층으로 묶는 거리 (번짐 거리 배수)
 # ===== ③ 모션 설정: 썰매가 하늘을 한 바퀴 돌며 왔다 갔다·사라졌다 돌아옴 + 질주·고삐 + 눈·전구·별 =====
+TREE_TURNS     = 1                       # Full Y-axis rotations per loop
 LOOP_SECONDS   = 12                     # 한 루프 길이 (초)
 FPS            = 30                     # 초당 프레임 (12 | 24 | 30 | 60)
 LOOP           = True                   # 모션 반복
@@ -278,7 +281,7 @@ TOP_PULSE      = 0.8                    # 빛줄기가 늘어나는 정도 (길�
 FINAL_LOOPS    = 2                      # 최종 영상에서 모션 반복 횟수 (1~20)
 # ===== 효과 =====
 TRAIL          = 0.0                    # 잔상 (0~0.97)
-GLOW           = 0.3                    # 글로우 (0~1)
+GLOW           = 0.0                    # 글로우 (0~1)
 GLOW_RADIUS    = 0.8                    # 글로우 번짐 (칸 높이 배수)
 SEED           = 7                      # 장식 위치·별·눈송이 seed
 RANGES         = {"SUPERSAMPLE": (1, 3), "FLY_CELLS": (0, 40), "ORBITS": (0, 4), "SNAPS": (0, 12), "ENV_RAMP": (0.01, 0.3), "TURN_MIN": (0.05, 1), "CHASE_SHARP": (1, 16), "FILL_JITTER": (0, 0.5), "FRONT_W": (0.01, 0.5), "FLY_SHARE": (0, 0.3), "INPAINT_REACH": (0, 40), "FLY_STRIDES": (0, 8), "TIERS": (1, 9), "BRANCHES": (3, 30),
@@ -362,10 +365,8 @@ def tier_dists(p, s):
 def parts(p, s):
     """점마다 물체별 거리: 눈 바닥, 줄기, 잎, 장식 공, 선물 (각각 (N,))."""
     y = p[..., 1]
-    foliage = np.minimum.reduce(tier_dists(p, s))
-    trunk = T.cylinder(p - np.array([0, TREE_BASE / 2, 0]), TRUNK_R, TREE_BASE)
-    orn = s["orn_pos"]
-    balls = (np.linalg.norm(p[..., None, :] - orn, axis=-1).min(axis=-1) - ORNAMENT_R) if len(orn) else np.full(y.shape, np.inf)
+    # Static raymarch: tree surfaces are drawn separately by the real-time point renderer.
+    foliage = trunk = balls = np.full(y.shape, np.inf)
     gifts = np.full(y.shape, np.inf)
     for g in GIFTS:
         q = gift_local(p, g)
@@ -790,7 +791,7 @@ def setup():
     to_floor = np.where(down, -ro[..., 1] / np.where(down, rd[..., 1], -1), np.inf)   # 칸 가운데 광선이 바닥에 닿는 거리
     base = backdrop(s)
     # 전구: 줄 위치, 보이는 전구의 빛을 잎과 눈에 번지게
-    bulbs = bulb_positions(s["tiers"])
+    bulbs = np.empty((0, 3), dtype=np.float64)
     col, row, z, vis = cam.project(bulbs, COLS, ROWS, CELL_ASPECT)
     bx, by = np.floor(col).astype(int), np.floor(row).astype(int)
     ok = vis & (bx >= 0) & (by >= 0) & (bx < COLS) & (by < ROWS)
@@ -865,6 +866,13 @@ def setup():
     s["bulb_cells"], s["bulb_order"] = np.isfinite(bulb_order), bulb_order
     s["moon_rel"] = ((X - MOON_X) / MOON_R, (Y - MOON_Y) / MOON_R)
     s["order"] = cell_hash(xx, yy, SEED + 1 + 1)                  # 흩어져 나타날 때 칸마다 순서 0..1
+    s["rotating"] = rotating_geometry(s)
+    lights = s["rotating"][2]
+    lc, lr, _, lv = cam.project(lights, COLS, ROWS, CELL_ASPECT)
+    lx, ly = np.floor(lc).astype(int), np.floor(lr).astype(int)
+    lv &= (lx >= 0) & (lx < COLS) & (ly >= 0) & (ly < ROWS)
+    idx = np.flatnonzero(lv)
+    np.minimum.at(s["bulb_order"], (ly[idx], lx[idx]), idx / max(1, len(lights)))
     return s
 
 
@@ -900,6 +908,79 @@ def bulb_states(s, phase):
 
 LAYERS = ["sky", "star", "flake", "ground", "tree", "ornament", "gift", "bulb", "moon", "topper", "team"]
 SKY_L, STAR_L, FLAKE_L, GROUND_L, TREE_L, ORN_L, GIFT_L, BULB_L, MOON_L, TOPPER_L, TEAM_L = range(len(LAYERS))
+
+
+
+# Real-time point surface renderer. Geometry is sampled once and rotated around Y.
+def rotating_geometry(s):
+    rng = np.random.default_rng(SEED + 137)
+    pts, normals, colors, glyphs = [], [], [], []
+    def add(p, n, c, g):
+        p = np.asarray(p, dtype=np.float64).reshape(-1, 3)
+        pts.append(p)
+        normals.append(np.broadcast_to(n, p.shape).copy())
+        colors.append(np.broadcast_to(c, p.shape).copy())
+        glyphs.append(np.broadcast_to(g, (len(p),)).copy())
+
+    # Sampling every tier independently preserves scalloped branch ends.
+    ramp_codes = np.array([ord(c) for c in ":;+=*x#%@"])
+    for i, (y0, h, r1, r2) in enumerate(s["tiers"]):
+        v, a = np.meshgrid(np.linspace(0, 1, 64), np.linspace(0, 2*np.pi, 170, endpoint=False), indexing="ij")
+        radius = (r1 + (r2-r1)*v)*(1+SCALLOP*(1-v)*np.cos(BRANCHES*a+i*TIER_TWIST))
+        radius *= rng.uniform(.965, 1.015, radius.shape)
+        p = np.stack([radius*np.cos(a), y0+h*v, radius*np.sin(a)], -1).reshape(-1,3)
+        n = T.normalize(np.stack([np.cos(a), np.full_like(a, (r1-r2)/h), np.sin(a)], -1).reshape(-1,3))
+        mix = rng.uniform(.3, 1, (len(p),1))
+        col = np.asarray(NEEDLE_DARK_RGB)*(1-mix)+np.asarray(NEEDLE_RGB)*mix
+        add(p,n,col,rng.choice(ramp_codes,len(p)))
+    y,a = np.meshgrid(np.linspace(0,TREE_BASE,45), np.linspace(0,2*np.pi,80,endpoint=False))
+    p = np.stack([TRUNK_R*np.cos(a),y,TRUNK_R*np.sin(a)],-1).reshape(-1,3)
+    n = np.stack([np.cos(a),np.zeros_like(a),np.sin(a)],-1).reshape(-1,3)
+    add(p,n,np.asarray(TRUNK_RGB),ord("#"))
+    foliage = (np.concatenate(pts), np.concatenate(normals), np.concatenate(colors), np.concatenate(glyphs))
+    pts.clear(); normals.clear(); colors.clear(); glyphs.clear()
+    # Ornaments encircle the full tree, rather than facing the original camera.
+    for k in range(int(ORNAMENTS)):
+        y = TREE_BASE + TREE_H*rng.uniform(.06,.88)
+        a = rng.uniform(0,2*np.pi)
+        r = float(envelope(y,s["tiers"]))*(1+SCALLOP*.7)+ORNAMENT_R*.65
+        center = np.array([r*np.cos(a),y,r*np.sin(a)])
+        u = np.linspace(-1,1,12); phi=np.linspace(0,2*np.pi,26,endpoint=False)
+        u,phi=np.meshgrid(u,phi)
+        rad=np.sqrt(np.maximum(0,1-u*u))
+        n=np.stack([rad*np.cos(phi),u,rad*np.sin(phi)],-1).reshape(-1,3)
+        add(center+ORNAMENT_R*n,n,ORNAMENT_COLORS[k%len(ORNAMENT_COLORS)],ord("@"))
+    ornaments = (np.concatenate(pts),np.concatenate(normals),np.concatenate(colors),np.concatenate(glyphs)) if pts else None
+    lights = bulb_positions(s["tiers"])
+    lights[:,[0,2]] *= 1.065
+    return foliage, ornaments, lights
+
+
+def paint_rotating_tree(s, phase, grid, owner):
+    # At phase 0 and 1 the angle and lighting are exactly identical.
+    turn = 2*np.pi*round(TREE_TURNS)*(phase % 1)
+    rot = T.rot_y(turn)
+    light = T.normalize(np.asarray(LIGHT_DIR, dtype=np.float64))
+    foliage, ornaments, lights = s["rotating"]
+    for data, layer in ((foliage,TREE_L),(ornaments,ORN_L)):
+        if data is None:
+            continue
+        p,n,c,g = data
+        world, normal = p@rot.T,n@rot.T
+        brightness = .65+.68*np.maximum(0,normal@light)
+        rgb = np.clip(c*brightness[:,None],0,255).astype(np.uint8)
+        before=grid.z.copy()
+        T.draw_points(grid,world,s["cam"],CELL_ASPECT,g,rgb)
+        owner[grid.z<before]=layer
+    if len(lights):
+        k=np.arange(len(lights))/len(lights)
+        wave=.5+.5*np.cos(2*np.pi*(CHASE_WAVES*k-CHASE_LAPS*(phase%1)))
+        bright=.72+.28*wave
+        rgb=np.clip(np.asarray(BULB_RGB)*bright[:,None]+wave[:,None]**4*38,0,255).astype(np.uint8)
+        g=np.where(wave>.85,ord("@"),ord("*"))
+        before=grid.z.copy()
+        T.draw_points(grid,lights@rot.T,s["cam"],CELL_ASPECT,g,rgb)
+        owner[grid.z<before]=BULB_L
 
 
 def draw(s, phase, grid, owner=None, team=True, topper=True):
@@ -939,6 +1020,7 @@ def draw(s, phase, grid, owner=None, team=True, topper=True):
     grid.fill(star_cells, s["star_codes"], (twinkle[..., None] * STAR_RGB).astype(np.uint8))
     own[star_cells] = STAR_L
     grid.fill(s["sparkle"], s["sparkle_codes"], SNOW_SPARKLE_RGB)
+    paint_rotating_tree(s, phase, grid, own)
     # 전구 (트리 뒤로 돌아가면 가려짐)
     chars = np.where(boost >= BULB_PEAK_AT, ord(BULB_PEAK_CHAR), np.where(bright < BULB_DIM_AT, ord(BULB_DIM_CHAR), ord(BULB_CHAR)))
     colors = np.clip(bright[:, None] * BULB_RGB + boost[:, None] * np.asarray(BULB_PEAK_RGB), 0, np.iinfo(np.uint8).max)
@@ -1115,3 +1197,4 @@ def motion(s, t, phase, grid):
 
 if __name__ == "__main__":
     run(globals())
+
