@@ -412,7 +412,7 @@ class PygameDisplay:
         scale = max(scale, min(1.0, self.MIN_VIEW / float(max(width, height))))
         self.size = (width, height)
         self.view = (int(width * scale), int(height * scale))
-        self.screen = pygame.display.set_mode(self.view)
+        self.screen = pygame.display.set_mode(self.view, pygame.RESIZABLE, depth=32)
         pygame.display.set_caption(name)
         self._closed = False
         self.actions = {
@@ -429,12 +429,21 @@ class PygameDisplay:
         }
 
     def show(self, img_rgb):
-        img = np.ascontiguousarray(img_rgb)
-        surf = self.pg.image.frombuffer(img, self.size, "RGB")
-        if self.view != self.size:
-            self.pg.transform.smoothscale(surf, self.view, self.screen)
-        else:
-            self.screen.blit(surf, (0, 0))
+        # Never smoothscale a 24-bit RGB source directly into a 32-bit
+        # display surface: SDL/pygame may write the wrong pitch/channel layout.
+        img = np.ascontiguousarray(img_rgb, dtype=np.uint8)
+        height, width = img.shape[:2]
+        if img.ndim != 3 or img.shape[2] != 3:
+            raise ValueError("Expected an RGB uint8 image")
+        self.screen = self.pg.display.get_surface()
+        win_w, win_h = self.screen.get_size()
+        scale = min(win_w / width, win_h / height)
+        target = (max(1, round(width * scale)), max(1, round(height * scale)))
+        surf = self.pg.image.frombuffer(img, (width, height), "RGB").convert(self.screen)
+        if target != (width, height):
+            surf = self.pg.transform.smoothscale(surf, target)
+        self.screen.fill((0, 0, 0))
+        self.screen.blit(surf, ((win_w - target[0]) // 2, (win_h - target[1]) // 2))
         self.pg.display.flip()
 
     def action_of(self, event):
@@ -581,3 +590,4 @@ def play(renderer, title, out_dir, display=None, clock=time.perf_counter, max_se
              "saved": st["saved"], "frame": pb.frame}
     log("끝: 보여 준 프레임 %d, 건너뛴 프레임 %d, 평균 렌더 %.1fms" % (stats["shown"], stats["skipped"], stats["avg_ms"]))
     return stats
+
